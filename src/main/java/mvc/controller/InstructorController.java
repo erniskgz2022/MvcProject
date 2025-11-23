@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class InstructorController {
     private final InstructorService instructorService;
-    private final CourseService courseService;
 
     @GetMapping()
     public String getAllInstructors(Model model){
