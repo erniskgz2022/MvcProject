@@ -1,0 +1,60 @@
+package mvc.controller;
+
+import lombok.RequiredArgsConstructor;
+import mvc.entity.Instructor;
+import mvc.service.CourseService;
+import mvc.service.InstructorService;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+@RequestMapping("/instructors")
+@RequiredArgsConstructor
+public class InstructorController {
+    private final InstructorService instructorService;
+    private final CourseService courseService;
+
+    @GetMapping()
+    public String getAllInstructors(Model model){
+        model.addAttribute("allInstructors",instructorService.getAllInstructors());
+        return "getAllInstructors";
+    }
+    @GetMapping("/new")
+    public String createInstructor(Model model){
+        model.addAttribute("newInstructor",new Instructor());
+        return "newInstructor";
+    }
+    @PostMapping("/save")
+    public String saveInstructor(@ModelAttribute("newInstructor") Instructor instructor){
+        instructorService.saveInstructor(instructor);
+        return "redirect:/instructors";
+    }
+
+    @GetMapping("/{id}")
+    public String getInstructor(@PathVariable("id") Long id, Model model){
+        model.addAttribute("instructor",instructorService.getInstructorById(id));
+        return "updateInstructor";
+    }
+    @PostMapping("/update/{id}")
+    public String updateInstructor(@PathVariable("id") Long id, @ModelAttribute Instructor instructor){
+        instructorService.updateInstructor(id, instructor);
+        return "redirect:/instructors";
+    }
+
+    @GetMapping("/{id}/delete")
+    public String deleteInstructor(@PathVariable("id") Long id){
+        instructorService.deleteInstructor(id);
+        return "redirect:/instructors";
+    }
+
+    @GetMapping("/{id}/courses")
+    public String getInstructorCourses(@PathVariable("id") Long id, Model model) {
+        Instructor instructor = instructorService.getInstructorById(id);
+        model.addAttribute("instructor", instructor);
+        model.addAttribute("courses", instructor.getCourses());
+
+        return "instructorCourses";
+    }
+
+}
