@@ -111,7 +111,7 @@
 
                 <h5 class="fw-bold" th:text="${st.firstName + ' ' + st.lastName}"></h5>
                 <div class="text-muted" th:text="${st.email}"></div>
-                <div class="text-muted" th:text="'+996'+${st.phoneNumber}"></div>
+                <div class="text-muted" th:text="${st.phoneNumber}"></div>
 
                 <a th:href="@{'/students/' + ${st.id} + '/courses'}"
                    class="btn btn-outline-primary btn-sm w-100 mt-3">

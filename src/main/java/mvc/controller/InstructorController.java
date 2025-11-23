@@ -27,6 +27,7 @@ public class InstructorController {
     }
     @PostMapping("/save")
     public String saveInstructor(@ModelAttribute("newInstructor") Instructor instructor){
+        instructor.setPhoneNumber("+996" + instructor.getPhoneNumber());
         instructorService.saveInstructor(instructor);
         return "redirect:/instructors";
     }
@@ -38,6 +39,7 @@ public class InstructorController {
     }
     @PostMapping("/update/{id}")
     public String updateInstructor(@PathVariable("id") Long id, @ModelAttribute Instructor instructor){
+        instructor.setPhoneNumber("+996" + instructor.getPhoneNumber());
         instructorService.updateInstructor(id, instructor);
         return "redirect:/instructors";
     }

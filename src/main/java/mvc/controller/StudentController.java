@@ -28,6 +28,7 @@ public class StudentController {
     }
     @PostMapping("/save")
     public String saveStudent(@ModelAttribute("newStudent") Student student) {
+        student.setPhoneNumber("+996" + student.getPhoneNumber());
         studentService.addStudent(student);
         return "redirect:/students";
     }
@@ -39,6 +40,7 @@ public class StudentController {
     }
     @PostMapping("/update/{id}")
     public String updateStudent(@PathVariable ("id") Long id, @ModelAttribute("student") Student student) {
+        student.setPhoneNumber("+996" + student.getPhoneNumber());
         studentService.updateStudent(id, student);
         return "redirect:/students";
     }

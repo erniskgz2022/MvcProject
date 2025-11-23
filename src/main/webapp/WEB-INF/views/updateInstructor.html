@@ -46,17 +46,15 @@
         <label>Email</label>
         <input type="email" th:field="*{email}" class="form-control mb-3">
 
-        <div class="mb-3">
-            <label class="form-label fw-semibold">Phone Number:</label>
-            <div class="input-group">
-                <span class="input-group-text">+996</span>
-                <input type="text"
-                       th:value="${instructor.phoneNumber != null ? instructor.phoneNumber.substring(4) : ''}"
-                       name="phoneNumber"
-                       maxlength="9"
-                       class="form-control"
-                       placeholder="772123456">
-            </div>
+        <label>Phone Number</label>
+        <div class="input-group mb-3">
+            <span class="input-group-text">+996</span>
+            <input type="text"
+                   th:field="*{phoneNumber}"
+                   th:value="${instructor.phoneNumber.substring(4)}"
+                   maxlength="9"
+                   class="form-control"
+                   placeholder="772123456">
         </div>
         <button class="btn btn-primary btn-lg mt-2 px-4">Update</button>
         <a href="/instructors" class="btn btn-secondary btn-lg mt-2 px-4">Back</a>
